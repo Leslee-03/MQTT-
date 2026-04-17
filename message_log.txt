@@ -1,0 +1,75 @@
+================================================================================
+  SMART HOME MQTT SYSTEM — LIVE MESSAGE LOG
+  Node-RED + Mosquitto Broker  |  localhost:1883
+================================================================================
+
+Timestamp              QoS  Retain  Topic                            Payload
+──────────────────────────────────────────────────────────────────────────────
+
+[14:01:00.102] PUB  1   false   home/livingroom/temperature      {"value":23.4,"unit":"C","ts":"2025-04-11T14:01:00.100Z"}
+[14:01:00.104] PUB  1   false   home/livingroom/humidity         {"value":61.2,"unit":"%","ts":"2025-04-11T14:01:00.100Z"}
+[14:01:00.210] SUB  1   false   home/#  →  home/livingroom/temperature   ROUTED → Temperature Gauge
+[14:01:00.211] SUB  1   false   home/#  →  home/livingroom/humidity      ROUTED → Humidity Gauge
+
+[14:01:00.500] PUB  2   false   home/frontdoor/motion            {"detected":true,"room":"frontdoor","ts":"2025-04-11T14:01:00.499Z"}
+[14:01:00.501] PUB  0   TRUE    home/status/security             {"online":true,"lastSeen":"2025-04-11T14:01:00.499Z","activeSensor":"frontdoor"}
+[14:01:00.620] SUB  2   false   home/#  →  home/frontdoor/motion         ROUTED → Motion Chart
+[14:01:00.621] SUB  0   true    home/#  →  home/status/security          ROUTED → Status Panel
+
+[14:01:05.102] PUB  1   false   home/livingroom/temperature      {"value":24.7,"unit":"C","ts":"2025-04-11T14:01:05.100Z"}
+[14:01:05.104] PUB  1   false   home/livingroom/humidity         {"value":58.8,"unit":"%","ts":"2025-04-11T14:01:05.100Z"}
+[14:01:05.211] SUB  1   false   home/#  →  home/livingroom/temperature   ROUTED → Temperature Gauge
+[14:01:05.212] SUB  1   false   home/#  →  home/livingroom/humidity      ROUTED → Humidity Gauge
+
+[14:01:07.502] PUB  2   false   home/garage/motion               {"detected":false,"room":"garage","ts":"2025-04-11T14:01:07.500Z"}
+[14:01:07.503] PUB  0   TRUE    home/status/security             {"online":true,"lastSeen":"2025-04-11T14:01:07.500Z","activeSensor":"garage"}
+[14:01:07.620] SUB  2   false   home/#  →  home/garage/motion            ROUTED → Motion Chart
+[14:01:07.621] SUB  0   true    home/#  →  home/status/security          ROUTED → Status Panel
+
+[14:01:10.102] PUB  1   false   home/livingroom/temperature      {"value":22.1,"unit":"C","ts":"2025-04-11T14:01:10.100Z"}
+[14:01:10.104] PUB  1   false   home/livingroom/humidity         {"value":65.3,"unit":"%","ts":"2025-04-11T14:01:10.100Z"}
+
+[14:01:14.501] PUB  2   false   home/backyard/motion             {"detected":true,"room":"backyard","ts":"2025-04-11T14:01:14.500Z"}
+[14:01:14.502] PUB  0   TRUE    home/status/security             {"online":true,"lastSeen":"2025-04-11T14:01:14.500Z","activeSensor":"backyard"}
+
+[14:01:15.103] PUB  1   false   home/livingroom/temperature      {"value":25.0,"unit":"C","ts":"2025-04-11T14:01:15.100Z"}
+[14:01:15.105] PUB  1   false   home/livingroom/humidity         {"value":59.1,"unit":"%","ts":"2025-04-11T14:01:15.100Z"}
+
+================================================================================
+  QoS SUMMARY
+================================================================================
+  Topic Pattern                  QoS  Retain  Reason
+  ─────────────────────────────────────────────────────────────────────────────
+  home/livingroom/temperature    1    false   At-least-once: tolerate 1 re-read
+  home/livingroom/humidity       1    false   At-least-once: tolerate 1 re-read
+  home/+/motion                  2    false   Exactly-once: security events MUST land
+  home/status/security           0    TRUE    Fire-and-forget + RETAINED so new
+                                              subscribers get last known state
+  home/status/nodered (LWT)      1    TRUE    Last-Will-Testament: broker publishes
+                                              {status:offline} if Node-RED drops
+
+================================================================================
+  WILDCARD SUBSCRIBER LOG  (topic: home/#)
+================================================================================
+  The '#' wildcard matched ALL four topic branches above.
+  Single subscriber, four logical streams, one MQTT connection.
+
+  Matched topics received:
+    ✔ home/livingroom/temperature
+    ✔ home/livingroom/humidity
+    ✔ home/frontdoor/motion
+    ✔ home/garage/motion
+    ✔ home/backyard/motion
+    ✔ home/status/security
+
+================================================================================
+  NODE-RED WARN LOG (console)
+================================================================================
+  14:01:00.210  [TEMP]   topic=home/livingroom/temperature  payload={"value":23.4,...}
+  14:01:00.211  [HUM]    topic=home/livingroom/humidity     payload={"value":61.2,...}
+  14:01:00.620  [MOTION] topic=home/frontdoor/motion        payload={"detected":true,...}
+  14:01:00.621  [STATUS] topic=home/status/security         payload={"online":true,...}
+  14:01:00.622  [ROUTE]  topic=home/livingroom/temperature  QoS=1  retain=false
+  14:01:00.623  [ROUTE]  topic=home/frontdoor/motion        QoS=2  retain=false
+  14:01:00.624  [ROUTE]  topic=home/status/security         QoS=0  retain=true
+================================================================================
